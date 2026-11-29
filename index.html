@@ -99,6 +99,10 @@
 .rt-opt{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;cursor:pointer;font-size:13.5px;font-weight:600;color:#0f172a;text-align:left}
 .rt-opt:hover{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
 
+
+#sec-wm{position:fixed;inset:0;z-index:18500;pointer-events:none;background-repeat:repeat;opacity:.055;display:none}
+#sec-wm.on{display:block}
+
 </style></head>
 <body>
 <iframe class="appframe on" id="fr-hub" title="综合总览"></iframe>
@@ -106,10 +110,10 @@
 <iframe class="appframe" id="fr-archive" title="一机一档"></iframe>
 <iframe class="appframe" id="fr-annual" title="年度检修计划"></iframe>
 <iframe class="appframe" id="fr-station" title="升压站巡点检"></iframe>
-<div id="boot"><div class="boot-card"><img id="boot-logo" src="" alt="国家电投" decoding="sync"><div class="boot-t">慈航海风场 · 综合可视化平台</div><div class="boot-s">综合总览 · 一机一档 · 风险看板 · 年度计划 · 升压站巡点检</div><div class="boot-dots" id="boot-dots"><i></i><i></i><i></i></div><div class="boot-err" id="boot-err"><div class="boot-err-msg" id="boot-err-msg"></div><div class="boot-err-acts"><button type="button" class="pri" id="boot-retry">重试加载</button><button type="button" id="boot-home">返回总览</button></div></div></div></div>
-<div id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title"><div class="auth-box"><div class="auth-head"><img id="auth-logo" src="" alt="国家电投" decoding="sync"><h1 id="auth-title">慈航海风场 · 综合可视化平台</h1><p>腾讯云 CloudBase 安全认证 · 增量云端同步</p></div><form id="auth-form" autocomplete="on"><div class="auth-field"><label for="auth-user">账号（用户名 / 手机号 / 邮箱）</label><input id="auth-user" name="username" type="text" placeholder="请输入已授权账号" required autocomplete="username"></div><div class="auth-field"><label for="auth-pass">密码</label><input id="auth-pass" name="password" type="password" placeholder="请输入登录密码" required autocomplete="current-password"></div><div class="auth-err" id="auth-err" role="alert"></div><button type="submit" class="auth-btn" id="auth-submit"><span class="spin" aria-hidden="true"></span><span id="auth-submit-txt">登录并进入平台</span></button></form><div class="auth-foot"><span id="auth-env-tag">安全门禁 · 仅限已授权账号登录访问</span></div></div></div>
+<div id="boot"><div class="boot-card"><img id="boot-logo" src="data:image/webp;base64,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" fetchpriority="high" alt="国家电投" decoding="sync"><div class="boot-t">慈航海风场 · 综合可视化平台</div><div class="boot-s">综合总览 · 一机一档 · 风险看板 · 年度计划 · 升压站巡点检</div><div class="boot-dots" id="boot-dots"><i></i><i></i><i></i></div><div class="boot-err" id="boot-err"><div class="boot-err-msg" id="boot-err-msg"></div><div class="boot-err-acts"><button type="button" class="pri" id="boot-retry">重试加载</button><button type="button" id="boot-home">返回总览</button></div></div></div></div>
+<div id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title"><div class="auth-box"><div class="auth-head"><img id="auth-logo" src="data:image/webp;base64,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" fetchpriority="high" alt="国家电投" decoding="sync"><h1 id="auth-title">慈航海风场 · 综合可视化平台</h1><p>内部运维系统 · 实名认证访问 · 严禁外传</p></div><form id="auth-form" autocomplete="on"><div class="auth-field"><label for="auth-user">账号（用户名 / 手机号 / 邮箱）</label><input id="auth-user" name="username" type="text" placeholder="请输入已授权账号" required autocomplete="username"></div><div class="auth-field"><label for="auth-pass">密码</label><input id="auth-pass" name="password" type="password" placeholder="请输入登录密码" required autocomplete="current-password"></div><div class="auth-err" id="auth-err" role="alert"></div><button type="submit" class="auth-btn" id="auth-submit"><span class="spin" aria-hidden="true"></span><span id="auth-submit-txt">登录并进入平台</span></button></form><div class="auth-foot"><span id="auth-env-tag">安全门禁 · 仅限已授权账号登录访问</span></div></div></div>
 <div id="cloud-bar" aria-live="polite"><span class="cb-dot" id="cb-dot"></span><span class="cb-user" id="cb-user">-</span><span class="cb-role" id="cb-role">只读</span><span class="cb-stat" id="cb-stat">就绪</span><button type="button" class="cb-btn" id="cb-agent-btn" title="Agent 安全录入接口与待审核队列"><span>Agent 队列</span><span id="cb-agent-badge">0</span></button><button type="button" class="cb-btn" id="cb-refresh" title="仅拉取云端有变更的数据，极省流量">刷新</button><button type="button" class="cb-btn danger" id="cb-logout">退出</button></div>
-<div id="cloud-toast" role="status"></div>
+<div id="sec-wm" aria-hidden="true"></div><div id="cloud-toast" role="status"></div>
 <div id="drop-overlay" aria-hidden="true">
   <div class="drop-box">
     <div class="drop-ico">📂</div>
@@ -308,7 +312,7 @@ function formatErr(err){
     return "网络或跨域拦截（请确认当前访问域名已加入腾讯云安全域名白名单）";
   }
   if(/42501|row-level security|permission denied|policy/i.test(msg)){
-    return "无写入权限（已被 PostgreSQL RLS 策略拦截）";
+    return "当前账号无写入权限，请联系系统管理员";
   }
   if(/invalid|password|credentials|not found/i.test(msg)){
     return "账号或密码不正确，请核对后重试";
@@ -530,7 +534,6 @@ function setAuthLoading(on,label){
   authSubmitBtn.classList.toggle("loading",!!on);
   if(authUserEl) authUserEl.disabled=!!on;
   if(authPassEl) authPassEl.disabled=!!on;
-  if(authOfflineBtn) authOfflineBtn.disabled=!!on;
   if(authSubmitTxt) authSubmitTxt.textContent=label||(on?"正在验证身份...":"登录并进入平台");
 }
 
@@ -822,7 +825,7 @@ async function handleSignIn(ev){
     if(res&&res.error) throw res.error;
     var user=extractUserFromSession(res);
     if(!user&&typeof cbState.auth.getSession==="function"){
-      var sRes=await cbState.auth.getSession();
+      var sRes=await withTimeout(cbState.auth.getSession(),8000,"获取登录会话");
       user=extractUserFromSession(sRes);
     }
     if(!user) throw new Error("登录成功但未能获取用户信息，请检查 CloudBase 身份认证配置");
@@ -847,6 +850,14 @@ async function handleSignOut(){
       await withTimeout(cbState.auth.signOut(),8000,"退出登录");
     }
   }catch(e){console.warn("[auth] signOut warn:",e);}
+  try{
+    CONFIG.SYNC_KEYS.forEach(function(k){localStorage.removeItem(k);});
+    localStorage.removeItem(CONFIG.META_LS_KEY);
+    localStorage.removeItem(CONFIG.HASH_LS_KEY);
+  }catch(e){}
+  if(typeof stopIdleWatch==="function") stopIdleWatch();
+  if(typeof removeWatermark==="function") removeWatermark();
+  if(typeof appendAuditLog==="function") appendAuditLog("退出登录","已清理本机业务缓存");
   cbState.user=null;
   cbState.isAdmin=false;
   cbState.mode="init";
@@ -1488,7 +1499,8 @@ window.CihangAgentAPI={
     return true;
   },
   rollback:function(rbId){return rollbackApproved(rbId);},
-  openPanel:function(tab){openAgentModal(tab||"pending");}
+  openPanel:function(tab){openAgentModal(tab||"pending");},
+  getAuditLogs:function(){return lsGetJSON(AUDIT_LOG_KEY,[]);}
 };
 
 /* ==================== 7. 全局拖拽文件导入（兼容微信 PC 端直接拖入） ==================== */
@@ -1822,6 +1834,75 @@ window.addEventListener("message",function(ev){
     }
   }
 });
+
+
+/* ==================== 8. 合规加固：动态防截图水印 + 30分钟空闲超时锁屏 + 本地审计日志 ==================== */
+var AUDIT_LOG_KEY="__cihang_audit_log_v1";
+var IDLE_TIMEOUT_MS=30*60*1000;
+var idleTimer=null;
+var secWmEl=document.getElementById("sec-wm");
+
+function appendAuditLog(action,detail){
+  try{
+    var list=lsGetJSON(AUDIT_LOG_KEY,[]);
+    if(!Array.isArray(list)) list=[];
+    var u=(cbState.user&&(cbState.user.username||cbState.user.uid))||"未登录";
+    list.unshift({
+      ts:new Date().toLocaleString("zh-CN",{hour12:false}),
+      user:u,
+      action:String(action||""),
+      detail:String(detail||"")
+    });
+    lsSetJSON(AUDIT_LOG_KEY,list.slice(0,100));
+  }catch(e){}
+}
+
+function renderWatermark(){
+  if(!secWmEl||!cbState.user) return;
+  try{
+    var label=(cbState.user.username||cbState.user.uid)+" · 内部运维 · "+new Date().toISOString().slice(0,10);
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><text x="20" y="100" fill="#0f172a" font-size="13" font-family="sans-serif" transform="rotate(-22 160 90)">'+escHtml(label)+'</text></svg>';
+    secWmEl.style.backgroundImage='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';
+    secWmEl.classList.add("on");
+  }catch(e){}
+}
+function removeWatermark(){
+  if(secWmEl){
+    secWmEl.classList.remove("on");
+    secWmEl.style.backgroundImage="";
+  }
+}
+function resetIdleTimer(){
+  if(cbState.mode!=="online"||!cbState.user) return;
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(function(){
+    if(cbState.mode==="online"&&cbState.user){
+      appendAuditLog("空闲超时退出","连续30分钟无操作，系统自动退出并清理缓存");
+      showToast("连续 30 分钟无操作，已自动安全退出",true);
+      handleSignOut();
+    }
+  },IDLE_TIMEOUT_MS);
+}
+function startIdleWatch(){
+  resetIdleTimer();
+  ["mousemove","keydown","click","touchstart"].forEach(function(ev){
+    window.addEventListener(ev,resetIdleTimer,{passive:true});
+  });
+}
+function stopIdleWatch(){
+  clearTimeout(idleTimer);
+  idleTimer=null;
+}
+
+var _origEnterPlatform=enterPlatform;
+enterPlatform=async function(){
+  await _origEnterPlatform();
+  if(cbState.mode==="online"&&cbState.user){
+    renderWatermark();
+    startIdleWatch();
+    appendAuditLog("登录成功","角色："+(cbState.isAdmin?"管理员":"只读"));
+  }
+};
 
 window.__platform={
   show:show,
