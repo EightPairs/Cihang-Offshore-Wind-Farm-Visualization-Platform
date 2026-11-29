@@ -1599,12 +1599,26 @@ function waitModuleReady(modId){
 
 async function dispatchFileToModule(modId,inputId,file){
   var doc=await waitModuleReady(modId);
+  var win=frames[modId]&&frames[modId].contentWindow;
+  if(!win) throw new Error("目标模块窗口未就绪");
+  var buf=await file.arrayBuffer();
+  var targetFile=new win.File([buf],file.name,{type:file.type||"application/octet-stream",lastModified:file.lastModified||Date.now()});
+  if(modId==="risk"&&typeof win.ledUpload==="function"){
+    await win.ledUpload(targetFile);
+    showToast("已完成「"+NAMES[modId]+"」导入："+file.name,false);
+    return;
+  }
+  if(modId==="annual"&&inputId==="uploadInput"&&typeof win.doUpload==="function"){
+    await win.doUpload(targetFile);
+    showToast("已完成「"+NAMES[modId]+"」导入："+file.name,false);
+    return;
+  }
   var inp=doc.getElementById(inputId);
   if(!inp) throw new Error("目标模块未找到上传控件（#"+inputId+"）");
-  var dt=new DataTransfer();
-  dt.items.add(file);
+  var dt=new win.DataTransfer();
+  dt.items.add(targetFile);
   inp.files=dt.files;
-  inp.dispatchEvent(new Event("change",{bubbles:true}));
+  inp.dispatchEvent(new win.Event("change",{bubbles:true}));
   showToast("已自动路由至「"+NAMES[modId]+"」并触发导入："+file.name,false);
 }
 
